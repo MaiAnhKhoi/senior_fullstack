@@ -1,14 +1,31 @@
 import {
-  getUsers,
-  getUserById,
   createUser,
-  updateUser,
   deleteUser,
+  getAllUsers,
+  getUserById,
+  updateUser,
 } from "./service.ts";
 import { type User } from "./model.ts";
-import { type Request, type Response } from "express";
 
-export function getAllUsers(req: Request, res: Response): void {
-  const users = getUsers();
-  res.json(users);
-}
+export const getAllUsersController = (): User[] => {
+  return getAllUsers();
+};
+
+export const getUserByIdController = (id: string): User | undefined => {
+  return getUserById(id);
+};
+
+export const createUserController = (user: User): User => {
+  return createUser(user);
+};
+
+export const updateUserController = (
+  id: string,
+  updatedUser: Partial<User>,
+): User | undefined => {
+  return updateUser(id, updatedUser);
+};
+
+export const deleteUserController = (id: string): boolean => {
+  return deleteUser(id);
+};

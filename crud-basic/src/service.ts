@@ -1,39 +1,37 @@
+import { randomUUID } from "node:crypto";
 import { users, type User } from "./model.ts";
 
-export function getUsers(): User[] {
+export const getAllUsers = (): User[] => {
   return users;
-}
+};
 
-export function getUserById(id: number): User | undefined {
+export const getUserById = (id: string): User | undefined => {
   return users.find((user) => user.id === id);
-}
+};
 
-export function createUser(user: User): User {
-  const newUser: User = {
-    ...user,
-    id: users.length + 1,
-  };
+export const createUser = (user: User): User => {
+  const newUser: User = { ...user, id: randomUUID() };
   users.push(newUser);
   return newUser;
-}
+};
 
-export function updateUser(
-  id: number,
+export const updateUser = (
+  id: string,
   updatedUser: Partial<User>,
-): User | undefined {
+): User | undefined => {
   const userIndex = users.findIndex((user) => user.id === id);
-  if (userIndex !== -1) {
-    users[userIndex] = { ...users[userIndex], ...updatedUser };
-    return users[userIndex];
+  if (userIndex === -1) {
+    return undefined;
   }
-  return undefined;
-}
+  users[userIndex] = { ...users[userIndex], ...updatedUser };
+  return users[userIndex];
+};
 
-export function deleteUser(id: number): boolean {
+export const deleteUser = (id: string): boolean => {
   const userIndex = users.findIndex((user) => user.id === id);
-  if (userIndex !== -1) {
-    users.splice(userIndex, 1);
-    return true;
+  if (userIndex === -1) {
+    return false;
   }
-  return false;
-}
+  users.splice(userIndex, 1);
+  return true;
+};

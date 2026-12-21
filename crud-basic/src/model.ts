@@ -1,21 +1,18 @@
 export interface User {
-  id: number;
-  name: string;
+  id: string;
   email: string;
-  password: string;
+  name: string;
 }
 
 export const users: User[] = [
   {
-    id: 1,
-    name: "John Doe",
+    id: "1",
     email: "john.doe@example.com",
-    password: "password123",
+    name: "John Doe",
   },
   {
-    id: 2,
-    name: "Jane Smith",
+    id: "2",
     email: "jane.smith@example.com",
-    password: "password456",
+    name: "Jane Smith",
   },
 ];
